@@ -95,11 +95,32 @@ faulty actuation cannot be attributed back to a perception error in a
 principled way.
 
 ### Gap 8 — Regulation, certification, and accountability
-The EU AI Act and sector safety standards are pushing explainability from
-"nice to have" to compliance requirement, but there is no accepted mapping
-from XAI outputs to certification evidence (e.g., what an auditor or a
-functional-safety case can actually rely on). The gap between *an explanation*
-and *admissible assurance evidence* is wide open.
+Explainability has already moved from "nice to have" to a legal requirement.
+The **EU AI Act** mandates it for high-risk AI — technical documentation of
+logic, parameters, and interpretability (Art. 11 / Annex IV), instructions for
+use and human oversight (Arts. 13–14), and "clear and meaningful explanations"
+for affected persons (Annex III). A control component is squarely in scope when
+it is a **safety component** of a product under Annex I harmonization law that
+requires third-party conformity assessment. Yet there is no accepted mapping
+from XAI outputs to *admissible certification evidence*, for three concrete
+reasons:
+
+1. **Two regimes that don't connect.** Functional-safety standards
+   (IEC 61508, ISO 13849, ISO 26262, ISO 14971) apply within their sectors but
+   are explicitly *not* part of the AI Act's horizontal risk-classification
+   process. Providers must satisfy both with no bridge between them.
+2. **ML breaks the safety-case foundation.** ML functions have no classical
+   specification; their weaknesses are inherent performance limits, not
+   malfunctions. Classical safety cases rely on *deterministic* evidence —
+   formal verification, exhaustive test coverage — that ML cannot supply.
+3. **The substitute evidence is immature.** Proposed replacements (statistical
+   performance guarantees, uncertainty quantification, runtime monitoring) are
+   research-stage, and emerging transparency standards (ISO/IEC 12792,
+   ISO/IEC 6254) only *guide assessment* — they do not tell an auditor what an
+   XAI output actually proves.
+
+The deeper gap: an explanation is not the *kind* of evidence a classical safety
+case is built to accept, and the standards meant to bridge that are nascent.
 
 ### Gap 9 — Uncertainty, distribution shift, and OOD explanation
 Controllers operate under disturbance and model uncertainty. Explanations
@@ -165,3 +186,8 @@ explanations become stale. There is little work on explanations that track a
 - [Safety and Stability Guarantees for Control Loops With Deep Learning Perception (IEEE Xplore)](https://ieeexplore.ieee.org/iel7/7782633/9462165/09463407.pdf)
 - [Towards Explainability in Modular Autonomous Vehicle Software (arXiv:2212.00544)](https://arxiv.org/pdf/2212.00544)
 - [Keeping the human in the loop: are autonomous decisions inevitable? (De Gruyter)](https://www.degruyterbrill.com/document/doi/10.1515/icom-2024-0068/html?lang=en)
+- [Assessing High-Risk AI Systems under the EU AI Act: From Legal Requirements to Technical Verification (arXiv:2512.13907)](https://arxiv.org/html/2512.13907v3)
+- [Assessing Model-Agnostic XAI Methods against EU AI Act Explainability Requirements (arXiv:2604.09628)](https://arxiv.org/pdf/2604.09628)
+- [AI and Product Safety Standards Under the EU AI Act (Carnegie Endowment)](https://carnegieendowment.org/research/2024/03/ai-and-product-safety-standards-under-the-eu-ai-act)
+- [High-level summary of the AI Act (EU Artificial Intelligence Act)](https://artificialintelligenceact.eu/high-level-summary/)
+- [An Analysis of ISO 26262: Using Machine Learning Safely in Automotive Software (Semantic Scholar)](https://www.semanticscholar.org/paper/An-Analysis-of-ISO-26262:-Using-Machine-Learning-in-Salay-Queiroz/cb86d55bdf8bc0de1ccb2d0852aa11f17b4d96ab)
